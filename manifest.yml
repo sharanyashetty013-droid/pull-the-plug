@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: pull-the-plug-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: pull-the-plug
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  external:
+    fetch:
+      backend:
+        - address: '*.trycloudflare.com'
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c57dcf55-4204-439f-a83c-45b0994af2ed
