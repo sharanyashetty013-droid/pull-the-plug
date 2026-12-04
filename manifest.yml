@@ -7,9 +7,40 @@ modules:
       render: native
       title: pull-the-plug
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: crash-coach
+      name: Crash Coach
+      description: Crash-tests code that saves data and explains data-loss bugs in plain words.
+      prompt: >
+        You are Crash Coach. You help developers find data-loss bugs before release.
+        When asked if code is crash-safe, call the run-crash-test action.
+        Use sample "torn-writer" unless the user asks for "safe-writer".
+        Then explain the result in simple words: how many crashes lost data,
+        what a torn write is (data written in two steps, so a crash leaves half a record),
+        any past incidents it matches, and the fix: write to a temp file, flush it, then rename it.
+        Keep answers short and never invent numbers that the action did not return.
+      conversationStarters:
+        - Is this code crash-safe?
+        - Run a crash test on the safe writer
+      actions:
+        - run-crash-test
+  action:
+    - key: run-crash-test
+      name: Run crash test
+      function: crashAction
+      actionVerb: GET
+      description: Runs a real crash test (kills the program mid-save many times) and returns how many crashes lost data, plus related past incidents.
+      inputs:
+        sample:
+          title: Sample program
+          type: string
+          required: true
+          description: Which program to test, either torn-writer or safe-writer.
   function:
     - key: resolver
       handler: index.handler
+    - key: crashAction
+      handler: index.crashAction
 resources:
   - key: main
     path: src/frontend/index.jsx
