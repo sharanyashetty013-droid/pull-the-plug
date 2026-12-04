@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import ForgeReconciler, { Text, Button, Stack, Inline, SectionMessage, Spinner } from '@forge/react';
+import ForgeReconciler, { Text, Button, Stack, Inline, SectionMessage, Spinner, Link } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
 const App = () => {
@@ -18,6 +18,7 @@ const App = () => {
   };
 
   const broken = result && result.results ? result.results.filter((r) => !r.ok).slice(0, 3) : [];
+  const past = result && result.pastIncidents ? result.pastIncidents : [];
 
   return (
     <Stack space="space.200">
@@ -46,6 +47,16 @@ const App = () => {
             <Text key={r.run}>Run {r.run}: killed after {r.killedAfterMs} ms. {r.message}</Text>
           ))}
           <Text>Replay these exact crashes with seed {result.seed}.</Text>
+        </SectionMessage>
+      )}
+
+      {past.length > 0 && (
+        <SectionMessage appearance="warning" title="This happened before">
+          {past.map((i) => (
+            <Text key={i.key}>
+              <Link href={`/browse/${i.key}`}>{i.key}</Link>: {i.summary} ({i.status})
+            </Text>
+          ))}
         </SectionMessage>
       )}
 
