@@ -17,6 +17,7 @@ permissions:
   external:
     fetch:
       backend:
+        - address: 'crash-service.onrender.com'
         - address: '*.trycloudflare.com'
 app:
   runtime:
