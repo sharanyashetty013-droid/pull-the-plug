@@ -16,7 +16,6 @@
 
 <br>
 
-![Pull the Plug in Jira](docs/demo.gif)
 
 </div>
 
