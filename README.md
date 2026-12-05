@@ -12,7 +12,7 @@
 ![Codegeist](https://img.shields.io/badge/Codegeist-2026-172B4D)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-[**Watch the demo**](YOUTUBE_LINK) &nbsp;·&nbsp; [**Install on Jira**](INSTALL_LINK) &nbsp;·&nbsp; [Crash service](https://github.com/sharanyashetty013-droid/crash-service) &nbsp;·&nbsp; [midsave](https://github.com/sharanyashetty013-droid/midsave)
+[**Watch the demo**](https://youtu.be/8TXv5YyQy5s) &nbsp;·&nbsp; [**Install on Jira**](INSTALL_LINK) &nbsp;·&nbsp; [Crash service](https://github.com/sharanyashetty013-droid/crash-service) &nbsp;·&nbsp; [midsave](https://github.com/sharanyashetty013-droid/midsave)
 
 <br>
 
